@@ -1,0 +1,21 @@
+Method-1
+python manage.py create_admin_user email@example.com username password123
+
+methos-2
+python manage.py create_admin_user bn99@example.com username 123456
+
+python manage.py shell
+from adminpanel.models import AdminUser
+
+# Create admin user
+admin = AdminUser.objects.create_superuser(
+    email='admin@example.com',
+    username='admin',
+    password='yourpassword123'
+)
+
+print(f"Admin created - ID: {admin.id}, Email: {admin.email}")
+
+check admin:
+
+python manage.py list_admins

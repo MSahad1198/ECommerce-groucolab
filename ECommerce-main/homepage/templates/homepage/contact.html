@@ -1,0 +1,31 @@
+{% extends "homepage/base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+  <h2>Contact Us</h2>
+  <p>If you have any questions, feel free to reach out:</p>
+  <ul>
+    <li>Email: C.Novashop@CNova.com</li>
+    <li>Phone: +880-1234-567890</li>
+    <li>Address: Dhaka, Bangladesh</li>
+  </ul>
+
+  <h3>Send us a message</h3>
+  <form method="post">
+    {% csrf_token %}
+    <div class="mb-3">
+      <label for="name">Your Name</label>
+      <input type="text" class="form-control" id="name" name="name">
+    </div>
+    <div class="mb-3">
+      <label for="email">Your Email</label>
+      <input type="email" class="form-control" id="email" name="email">
+    </div>
+    <div class="mb-3">
+      <label for="message">Message</label>
+      <textarea class="form-control" id="message" name="message" rows="4"></textarea>
+    </div>
+    <button type="submit" class="btn btn-primary">Send</button>
+  </form>
+</div>
+{% endblock %}
